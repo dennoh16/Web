@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "products": {
+      "title": "Product",
+      "description": "A vintage thrift store item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the item" },
+        "description": { "type": "string", "description": "Detailed history and details" },
+        "price": { "type": "number", "description": "Current price" },
+        "originalPrice": { "type": "number", "description": "Original retail price if known" },
+        "imageUrl": { "type": "string", "description": "Main image URL" },
+        "category": { "type": "string", "description": "Pants, Tops, Footwear, Caps" },
+        "subcategory": { "type": "string", "description": "Sneakers, Slides, Clogs, Boots (for Footwear)" },
+        "size": { "type": "string", "description": "Item size" },
+        "color": { "type": "string", "description": "Primary color" },
+        "condition": { "type": "string", "description": "Excellent, Good, Vintage" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "URLs to product images" },
+        "measurements": { "type": "object", "description": "Detailed measurements" },
+        "stockQuantity": { "type": "integer", "description": "Available stock" },
+        "inStock": { "type": "boolean", "description": "Whether the item is available" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the item was added" }
+      },
+      "required": ["name", "price", "category", "stockQuantity", "inStock"]
+    },
+    "messages": {
+      "title": "Message",
+      "description": "Customer inquiry from the contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Customer name" },
+        "email": { "type": "string", "description": "Customer email" },
+        "subject": { "type": "string", "description": "Message subject" },
+        "message": { "type": "string", "description": "Message content" },
+        "status": { "type": "string", "description": "resolved, unresolved" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was sent" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "orders": {
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array", "items": { "type": "object" }, "description": "List of items in the order" },
+        "customer": { "type": "object", "description": "Customer details" },
+        "total": { "type": "number", "description": "Total order amount" },
+        "status": { "type": "string", "description": "pending, processing, shipped, delivered, cancelled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the order was placed" }
+      },
+      "required": ["items", "customer", "total", "status", "createdAt"]
+    },
+    "users": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User unique ID" },
+        "email": { "type": "string", "description": "User email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User photo URL" },
+        "role": { "type": "string", "description": "admin, customer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user joined" }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "products",
+      "description": "Collection of vintage products"
+    },
+    "messages": {
+      "schema": "messages",
+      "description": "Collection of customer inquiries"
+    },
+    "orders": {
+      "schema": "orders",
+      "description": "Collection of customer orders"
+    },
+    "users": {
+      "schema": "users",
+      "description": "Collection of user profiles"
+    }
+  }
+}
